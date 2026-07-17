@@ -5,7 +5,26 @@ public class PasswordValidator {
     static final int MAX_LEN = 20;
 
     static boolean validate(String pw) {
-        // TODO: implement ตาม spec ใน README.md (R1-R6)
-        return false;
+
+        if (pw==null) throw new IllegalArgumentException();
+        if(pw.length()<MIN_LEN) return false;
+        if(pw.length()>MAX_LEN) return false;
+        boolean hasUpper = false;
+        boolean hasLower = false;
+        boolean hasDigit = false;
+        //boolean hasNospace = false;
+        //boolean hasOthers = false;
+        //boolean hasEmoji= false;
+        for(int i=0; i<pw.length(); i++){
+            Character c = pw.charAt(i);
+            if(Character.isUpperCase(c)) hasUpper = true;
+            if(Character.isLowerCase(c)) hasLower = true;
+            if(Character.isDigit(c)) hasDigit = true;
+        }
+
+
+        return hasUpper && hasLower && hasDigit ;
     }
+
+    
 }
